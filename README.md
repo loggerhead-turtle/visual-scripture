@@ -34,6 +34,12 @@ chapter in view while you read:
   recurring themes, talks per year, and speakers with a similar scripture profile. The reader's
   conference card links each citing talk to its page. Talk text is not reproduced — each talk
   links to its official page.
+- **🕯 Advent** — a family candle calendar for the four Sundays before Christmas (Hope, Peace,
+  Joy, Love) and the Christ candle on Christmas Eve: a wreath lit to today's date, passages from
+  the Bible and Book of Mormon printed in full to read aloud (each linked into the reader), a
+  question for family discussion, Tabernacle Choir recordings, and the conference talks that cite
+  each week's verses. Content is in `data/advent.json`; a banner appears on the home page from a
+  week before Advent until Epiphany.
 - **👤 My Study** — local-first profiles (no server, no tracking): sign in to bookmark
   chapters and verses, highlight verses in five colours, write per-verse notes, and pick up
   reading exactly where you left off. Everything is stored in your browser's localStorage

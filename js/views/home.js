@@ -1,5 +1,6 @@
 import { VOLUMES, bookBySlug, esc, isSlugLike } from '../data.js';
 import { currentUser, lastRead } from '../account.js';
+import { adventState, inAdventSeason } from '../advent-dates.js';
 
 const START = { ot: 'genesis/1', nt: 'matthew/1', bom: '1-nephi/1', dc: 'dc/1', pgp: 'moses/1' };
 
@@ -66,8 +67,21 @@ export async function renderHome(el) {
     ? `<p class="hero-acct">Reading as <a href="#/study"><strong>${esc(user.name)}</strong></a> — your bookmarks, notes &amp; highlights are in <a href="#/study">My Study</a>.</p>`
     : `<p class="hero-acct"><a href="#/study">Sign in</a> to bookmark your place, highlight verses, and keep study notes.</p>`;
 
+  // seasonal: from a week before Advent until Epiphany
+  const ADV = ['Hope', 'Peace', 'Joy', 'Love', 'Christ'];
+  let advent = '';
+  if (inAdventSeason()) {
+    const a = adventState();
+    const line = a.lit === 0 ? `Advent begins ${a.dates[0].toLocaleDateString(undefined, { month: 'long', day: 'numeric' })} — get ready to light the first candle.`
+      : a.daysToChristmas > 0 ? `This week’s candle: <strong>${ADV[a.current]}</strong> · ${a.daysToChristmas} day${a.daysToChristmas === 1 ? '' : 's'} until Christmas.`
+      : 'All five candles are lit. Merry Christmas!';
+    advent = `<a class="advent-banner" href="#/advent"><span class="advent-flames" aria-hidden="true">${ADV.map((_, i) => `<i class="${i < a.lit ? 'lit' : ''}"></i>`).join('')}</span>
+      <span><strong>Advent calendar</strong> — ${line} Readings, a family question and Tabernacle Choir music for each week →</span></a>`;
+  }
+
   el.innerHTML = `
   <div class="wrap">
+    ${advent}
     <section class="hero">
       <div class="eyebrow">The Standard Works, Illuminated</div>
       <h1>See the story <em>while</em> you read it</h1>
@@ -97,6 +111,7 @@ export async function renderHome(el) {
       <a class="feature" href="#/plates"><div class="fig">${SCROLL}</div><h3>The Records</h3><p>Brass, small, and gold plates; Law, Prophets, Gospels, Epistles; five eras of modern revelation — how the library fits together, color-coded everywhere.</p></a>
       <a class="feature" href="#/cast"><div class="fig">${PROPHET}</div><h3>The Cast</h3><p>Nearly two hundred prophets, kings, converts, and adversaries as visual cards — grouped under the chapters where they first appear.</p></a>
       <a class="feature" href="#/conference"><div class="fig">🎙️</div><h3>General Conference</h3><p>Every talk since 1942, by date or by speaker — each with the scriptures it cites linked into the reader, its themes, and the talks that lean on the same verses.</p></a>
+      <a class="feature" href="#/advent"><div class="fig">🕯️</div><h3>Advent</h3><p>Four Sundays and Christmas Eve — Hope, Peace, Joy, Love and the Christ candle — with scriptures to read aloud, a question for the family, and Tabernacle Choir music.</p></a>
       <a class="feature" href="#/allegories"><div class="fig">🌳</div><h3>Allegories</h3><p>Lehi's dream, Zenos's olive tree, and the Liahona — visual walkthroughs with every symbol interpreted from the text itself.</p></a>
     </section>
     <blockquote class="home-verse">
