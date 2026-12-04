@@ -264,6 +264,10 @@
   "revelation": {
    "name": "Apocalipsis",
    "edition": "Reina-Valera 1909"
+  },
+  "1-nephi": {
+   "name": "1 Nefi",
+   "edition": "Traducción de estudio (Visual Scripture)"
   }
  },
  "editions": {
@@ -274,6 +278,15 @@
     "ot",
     "nt"
    ]
+  },
+  "Traducción de estudio (Visual Scripture)": {
+   "licence": "Study translation from the public-domain English text",
+   "url": null,
+   "volumes": [
+    "bom"
+   ],
+   "unofficial": true,
+   "note": "Traducida del inglés con ayuda de IA y revisada para no reproducir la traducción publicada de la Iglesia."
   }
  },
  "mismatch": []
