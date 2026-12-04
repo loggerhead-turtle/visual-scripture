@@ -160,6 +160,12 @@ function linkPanelHtml(lang, ed, c, s) {
       ${href ? `<a class="btn l2-panel-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(s.open(ed.name, c))} ↗</a>` : ''}
     </aside>`;
 }
+// a short per-verse note from the edition (e.g. "ordinance prayers: use the official words")
+const vnoteHtml = (ed, c, n) => {
+  const t = ed.notes && ed.notes[`${c}:${n}`];
+  return typeof t === 'string' && t ? `<span class="vtrans-note">${esc(t)}</span>` : '';
+};
+
 function noteHtml(ed, s) {
   return ed.unofficial
     ? `<div class="l2-unofficial" role="note"><strong lang="en">Unofficial study translation</strong> <span lang="en">— not the Church’s translation.</span> <span>${esc(s.unofficial)}</span>${ed.note ? ` <span class="l2-ed-note">${esc(ed.note)}</span>` : ''}</div>`
@@ -201,7 +207,7 @@ function paintPane(el, c, second, view) {
       const n = +row.dataset.v;
       const t = typeof second.verses[n - 1] === 'string' ? second.verses[n - 1].trim() : '';
       return t
-        ? `<p class="vtrans" lang="${esc(code)}" data-v="${n}"><span class="vnum">${n}</span>${esc(t)}</p>`
+        ? `<p class="vtrans" lang="${esc(code)}" data-v="${n}"><span class="vnum">${n}</span>${esc(t)}${vnoteHtml(ed, c, n)}</p>`
         : `<p class="vtrans vtrans-empty" lang="en" data-v="${n}" title="This verse is not in ${esc(ed.edition)}"><span class="vnum">${n}</span>—</p>`;
     }).join('');
     body = `<div class="l2-head">
@@ -270,7 +276,7 @@ export function applySecond(el, c, second, place = 'inline', view = 'trans') {
     const n = +row.dataset.v;
     const t = typeof second.verses[n - 1] === 'string' ? second.verses[n - 1].trim() : '';
     const html = t
-      ? `<p class="vtrans" lang="${esc(code)}" data-v="${n}"><span class="vnum" aria-hidden="true">${n}</span>${esc(t)}</p>`
+      ? `<p class="vtrans" lang="${esc(code)}" data-v="${n}"><span class="vnum" aria-hidden="true">${n}</span>${esc(t)}${vnoteHtml(ed, c, n)}</p>`
       : `<p class="vtrans vtrans-empty" data-v="${n}" title="This verse is not in ${esc(ed.edition)}"><span class="vnum" aria-hidden="true">${n}</span>—</p>`;
     const comm = row.querySelector('.vcomm');
     if (comm) comm.insertAdjacentHTML('beforebegin', html); else row.insertAdjacentHTML('beforeend', html);

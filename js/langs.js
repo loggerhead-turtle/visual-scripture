@@ -65,7 +65,12 @@ export async function secondEdition(code, slug, c) {
   const b = man.books && man.books[slug];
   if (b) {
     const ed = (man.editions || {})[b.edition] || {};
-    return { kind: 'text', name: b.name, edition: b.edition, licence: ed.licence || '', url: ed.url || null, note: ed.note || '', unofficial: !!ed.unofficial };
+    const notes = {};
+    for (const [k, t] of Object.entries(man.verseNotes || {})) {
+      const m = k.match(/^([a-z0-9-]+):(\d+:\d+)$/);
+      if (m && m[1] === slug) notes[m[2]] = t;
+    }
+    return { kind: 'text', name: b.name, edition: b.edition, licence: ed.licence || '', url: ed.url || null, note: ed.note || '', unofficial: !!ed.unofficial, notes };
   }
   return { kind: 'link', name: (NAMES[code] || {})[slug] || bookBySlug[slug].name, href: churchUrl(code, slug, c), volume: volumeOf(slug).id };
 }

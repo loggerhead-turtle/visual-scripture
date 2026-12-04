@@ -1463,3 +1463,6 @@ body.no-scroll { overflow: hidden; }
   #mainnav { gap: 2px; }
   #mainnav a { padding: 7px 9px; font-size: 14px; }
 }
+
+/* per-verse note on a study translation (e.g. ordinance prayers) */
+.vtrans-note { display: block; margin-top: .35em; font: 500 .78rem/1.4 var(--sans, system-ui, sans-serif); color: var(--gold, #e8a72c); opacity: .9; }

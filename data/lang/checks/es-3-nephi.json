@@ -1,0 +1,161 @@
+{
+ "criteria": {
+  "ratio": 0.9,
+  "min_chars": 80,
+  "run_words": 12
+ },
+ "verses": 785,
+ "flagged": [],
+ "chapters": [
+  {
+   "chapter": 1,
+   "verses": 30,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 2,
+   "verses": 19,
+   "over_0_85": 2
+  },
+  {
+   "chapter": 3,
+   "verses": 26,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 4,
+   "verses": 33,
+   "over_0_85": 2
+  },
+  {
+   "chapter": 5,
+   "verses": 26,
+   "over_0_85": 5
+  },
+  {
+   "chapter": 6,
+   "verses": 30,
+   "over_0_85": 5
+  },
+  {
+   "chapter": 7,
+   "verses": 26,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 8,
+   "verses": 25,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 9,
+   "verses": 22,
+   "over_0_85": 2
+  },
+  {
+   "chapter": 10,
+   "verses": 19,
+   "over_0_85": 1
+  },
+  {
+   "chapter": 11,
+   "verses": 41,
+   "over_0_85": 6
+  },
+  {
+   "chapter": 12,
+   "verses": 48,
+   "over_0_85": 8
+  },
+  {
+   "chapter": 13,
+   "verses": 34,
+   "over_0_85": 8
+  },
+  {
+   "chapter": 14,
+   "verses": 27,
+   "over_0_85": 6
+  },
+  {
+   "chapter": 15,
+   "verses": 24,
+   "over_0_85": 4
+  },
+  {
+   "chapter": 16,
+   "verses": 20,
+   "over_0_85": 6
+  },
+  {
+   "chapter": 17,
+   "verses": 25,
+   "over_0_85": 2
+  },
+  {
+   "chapter": 18,
+   "verses": 39,
+   "over_0_85": 8
+  },
+  {
+   "chapter": 19,
+   "verses": 36,
+   "over_0_85": 8
+  },
+  {
+   "chapter": 20,
+   "verses": 46,
+   "over_0_85": 13
+  },
+  {
+   "chapter": 21,
+   "verses": 29,
+   "over_0_85": 4
+  },
+  {
+   "chapter": 22,
+   "verses": 17,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 23,
+   "verses": 14,
+   "over_0_85": 4
+  },
+  {
+   "chapter": 24,
+   "verses": 18,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 25,
+   "verses": 6,
+   "over_0_85": 3
+  },
+  {
+   "chapter": 26,
+   "verses": 21,
+   "over_0_85": 4
+  },
+  {
+   "chapter": 27,
+   "verses": 33,
+   "over_0_85": 9
+  },
+  {
+   "chapter": 28,
+   "verses": 40,
+   "over_0_85": 13
+  },
+  {
+   "chapter": 29,
+   "verses": 9,
+   "over_0_85": 1
+  },
+  {
+   "chapter": 30,
+   "verses": 2,
+   "over_0_85": 1
+  }
+ ]
+}

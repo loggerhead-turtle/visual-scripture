@@ -268,6 +268,86 @@
   "1-nephi": {
    "name": "1 Nefi",
    "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "2-nephi": {
+   "name": "2 Nefi",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "jacob": {
+   "name": "Jacob",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "enos": {
+   "name": "Enós",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "jarom": {
+   "name": "Jarom",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "omni": {
+   "name": "Omni",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "words-of-mormon": {
+   "name": "Palabras de Mormón",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "mosiah": {
+   "name": "Mosíah",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "alma": {
+   "name": "Alma",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "helaman": {
+   "name": "Helamán",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "3-nephi": {
+   "name": "3 Nefi",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "4-nephi": {
+   "name": "4 Nefi",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "mormon": {
+   "name": "Mormón",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "ether": {
+   "name": "Éter",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "moroni": {
+   "name": "Moroni",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "dc": {
+   "name": "Doctrina y Convenios",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "moses": {
+   "name": "Moisés",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "abraham": {
+   "name": "Abraham",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "js-matthew": {
+   "name": "José Smith—Mateo",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "js-history": {
+   "name": "José Smith—Historia",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  },
+  "articles-of-faith": {
+   "name": "Los Artículos de Fe",
+   "edition": "Traducción de estudio (Visual Scripture)"
   }
  },
  "editions": {
@@ -283,11 +363,21 @@
    "licence": "Study translation from the public-domain English text",
    "url": null,
    "volumes": [
-    "bom"
+    "bom",
+    "dc",
+    "pgp"
    ],
    "unofficial": true,
-   "note": "Traducida del inglés con ayuda de IA y revisada para no reproducir la traducción publicada de la Iglesia."
+   "note": "Traducida del inglés con ayuda de IA y revisada versículo por versículo para no reproducir la traducción publicada de la Iglesia."
   }
  },
- "mismatch": []
+ "mismatch": [],
+ "verseNotes": {
+  "dc:20:73": "Oración de ordenanza: para efectuarla, úsense las palabras exactas del texto oficial de la Iglesia.",
+  "dc:20:77": "Oración de ordenanza: para efectuarla, úsense las palabras exactas del texto oficial de la Iglesia.",
+  "dc:20:79": "Oración de ordenanza: para efectuarla, úsense las palabras exactas del texto oficial de la Iglesia.",
+  "moroni:4:3": "Oración de ordenanza: para efectuarla, úsense las palabras exactas del texto oficial de la Iglesia.",
+  "moroni:5:2": "Oración de ordenanza: para efectuarla, úsense las palabras exactas del texto oficial de la Iglesia.",
+  "3-nephi:11:25": "Oración de ordenanza: para efectuarla, úsense las palabras exactas del texto oficial de la Iglesia."
+ }
 }
