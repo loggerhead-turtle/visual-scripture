@@ -124,7 +124,20 @@ Any mapped character instantly shows that image everywhere (reader cards, cast, 
 
 ## Disclaimers
 
-- Scripture text is from the public-domain tradition of the 1830 edition.
+- Scripture text: the Bible is the King James Version. The Book of Mormon, Doctrine and Covenants
+  and Pearl of Great Price use the standard modern chapter-and-verse wording; the words themselves
+  all date from before 1931 (the newest is D&C 138, from 1918) and are in the public domain in the
+  US. Only the verse text is included — none of the copyrighted study helps from the Church's
+  editions (chapter summaries, section introductions, footnotes, Topical Guide, Bible Dictionary).
+- Side-by-side languages: the Spanish Bible is the Reina-Valera 1909 and the Portuguese Bible is
+  the Bíblia Portuguesa Mundial, both public domain (eBible.org). The Church's own translations
+  of the Book of Mormon, Doctrine and Covenants and Pearl of Great Price are copyrighted, so the
+  reader links to them instead. The one exception is a clearly labelled, unofficial Spanish study
+  translation of 1 Nephi, translated from the English with AI. Every verse was checked with
+  `scripts/check-similarity.py` against the Church's Spanish text, which was used only for the
+  comparison and is not stored. Verses that were long and over 90% similar, or that shared 12 or
+  more words in a row, were reworded independently. The record of that check is in
+  `data/lang/checks/`.
 - Synopses, chronology, the internal map, and all visualizations are original study aids —
   not official publications of The Church of Jesus Christ of Latter-day Saints.
 - Jaredite dates are approximations; the record gives genealogy, not years. Dates elsewhere

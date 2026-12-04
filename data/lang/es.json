@@ -1,0 +1,293 @@
+{
+ "code": "es",
+ "books": {
+  "genesis": {
+   "name": "Génesis",
+   "edition": "Reina-Valera 1909"
+  },
+  "exodus": {
+   "name": "Éxodo",
+   "edition": "Reina-Valera 1909"
+  },
+  "leviticus": {
+   "name": "Levítico",
+   "edition": "Reina-Valera 1909"
+  },
+  "numbers": {
+   "name": "Números",
+   "edition": "Reina-Valera 1909"
+  },
+  "deuteronomy": {
+   "name": "Deuteronomio",
+   "edition": "Reina-Valera 1909"
+  },
+  "joshua": {
+   "name": "Josué",
+   "edition": "Reina-Valera 1909"
+  },
+  "judges": {
+   "name": "Jueces",
+   "edition": "Reina-Valera 1909"
+  },
+  "ruth": {
+   "name": "Rut",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-samuel": {
+   "name": "1 Samuel",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-samuel": {
+   "name": "2 Samuel",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-kings": {
+   "name": "1 Reyes",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-kings": {
+   "name": "2 Reyes",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-chronicles": {
+   "name": "1 Crónicas",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-chronicles": {
+   "name": "2 Crónicas",
+   "edition": "Reina-Valera 1909"
+  },
+  "ezra": {
+   "name": "Esdras",
+   "edition": "Reina-Valera 1909"
+  },
+  "nehemiah": {
+   "name": "Nehemías",
+   "edition": "Reina-Valera 1909"
+  },
+  "esther": {
+   "name": "Ester",
+   "edition": "Reina-Valera 1909"
+  },
+  "job": {
+   "name": "Job",
+   "edition": "Reina-Valera 1909"
+  },
+  "psalms": {
+   "name": "Salmos",
+   "edition": "Reina-Valera 1909"
+  },
+  "proverbs": {
+   "name": "Proverbios",
+   "edition": "Reina-Valera 1909"
+  },
+  "ecclesiastes": {
+   "name": "Eclesiastés",
+   "edition": "Reina-Valera 1909"
+  },
+  "song-of-solomon": {
+   "name": "Cantar de los Cantares",
+   "edition": "Reina-Valera 1909"
+  },
+  "isaiah": {
+   "name": "Isaías",
+   "edition": "Reina-Valera 1909"
+  },
+  "jeremiah": {
+   "name": "Jeremías",
+   "edition": "Reina-Valera 1909"
+  },
+  "lamentations": {
+   "name": "Lamentaciones",
+   "edition": "Reina-Valera 1909"
+  },
+  "ezekiel": {
+   "name": "Ezequiel",
+   "edition": "Reina-Valera 1909"
+  },
+  "daniel": {
+   "name": "Daniel",
+   "edition": "Reina-Valera 1909"
+  },
+  "hosea": {
+   "name": "Oseas",
+   "edition": "Reina-Valera 1909"
+  },
+  "joel": {
+   "name": "Joel",
+   "edition": "Reina-Valera 1909"
+  },
+  "amos": {
+   "name": "Amós",
+   "edition": "Reina-Valera 1909"
+  },
+  "obadiah": {
+   "name": "Abdías",
+   "edition": "Reina-Valera 1909"
+  },
+  "jonah": {
+   "name": "Jonás",
+   "edition": "Reina-Valera 1909"
+  },
+  "micah": {
+   "name": "Miqueas",
+   "edition": "Reina-Valera 1909"
+  },
+  "nahum": {
+   "name": "Nahum",
+   "edition": "Reina-Valera 1909"
+  },
+  "habakkuk": {
+   "name": "Habacuc",
+   "edition": "Reina-Valera 1909"
+  },
+  "zephaniah": {
+   "name": "Sofonías",
+   "edition": "Reina-Valera 1909"
+  },
+  "haggai": {
+   "name": "Hageo",
+   "edition": "Reina-Valera 1909"
+  },
+  "zechariah": {
+   "name": "Zacarías",
+   "edition": "Reina-Valera 1909"
+  },
+  "malachi": {
+   "name": "Malaquías",
+   "edition": "Reina-Valera 1909"
+  },
+  "matthew": {
+   "name": "San Mateo",
+   "edition": "Reina-Valera 1909"
+  },
+  "mark": {
+   "name": "Marcos",
+   "edition": "Reina-Valera 1909"
+  },
+  "luke": {
+   "name": "San Lucas",
+   "edition": "Reina-Valera 1909"
+  },
+  "john": {
+   "name": "Juan",
+   "edition": "Reina-Valera 1909"
+  },
+  "acts": {
+   "name": "Hechos",
+   "edition": "Reina-Valera 1909"
+  },
+  "romans": {
+   "name": "Romanos",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-corinthians": {
+   "name": "1 Corintios",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-corinthians": {
+   "name": "2 Corintios",
+   "edition": "Reina-Valera 1909"
+  },
+  "galatians": {
+   "name": "Gálatas",
+   "edition": "Reina-Valera 1909"
+  },
+  "ephesians": {
+   "name": "Efesios",
+   "edition": "Reina-Valera 1909"
+  },
+  "philippians": {
+   "name": "Filipenses",
+   "edition": "Reina-Valera 1909"
+  },
+  "colossians": {
+   "name": "Colosenses",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-thessalonians": {
+   "name": "1 Tesalonicenses",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-thessalonians": {
+   "name": "2 Tesalonicenses",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-timothy": {
+   "name": "1 Timoteo",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-timothy": {
+   "name": "2 Timoteo",
+   "edition": "Reina-Valera 1909"
+  },
+  "titus": {
+   "name": "Tito",
+   "edition": "Reina-Valera 1909"
+  },
+  "philemon": {
+   "name": "Filemón",
+   "edition": "Reina-Valera 1909"
+  },
+  "hebrews": {
+   "name": "Hebreos",
+   "edition": "Reina-Valera 1909"
+  },
+  "james": {
+   "name": "Santiago",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-peter": {
+   "name": "1 Pedro",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-peter": {
+   "name": "2 Pedro",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-john": {
+   "name": "1 Juan",
+   "edition": "Reina-Valera 1909"
+  },
+  "2-john": {
+   "name": "2 Juan",
+   "edition": "Reina-Valera 1909"
+  },
+  "3-john": {
+   "name": "3 Juan",
+   "edition": "Reina-Valera 1909"
+  },
+  "jude": {
+   "name": "Judas",
+   "edition": "Reina-Valera 1909"
+  },
+  "revelation": {
+   "name": "Apocalipsis",
+   "edition": "Reina-Valera 1909"
+  },
+  "1-nephi": {
+   "name": "1 Nefi",
+   "edition": "Traducción de estudio (Visual Scripture)"
+  }
+ },
+ "editions": {
+  "Reina-Valera 1909": {
+   "licence": "Public domain",
+   "url": "https://ebible.org/find/details.php?id=spaRV1909",
+   "volumes": [
+    "ot",
+    "nt"
+   ]
+  },
+  "Traducción de estudio (Visual Scripture)": {
+   "licence": "Study translation from the public-domain English text",
+   "url": null,
+   "volumes": [
+    "bom"
+   ],
+   "unofficial": true,
+   "note": "Traducida del inglés con ayuda de IA y revisada para no reproducir la traducción publicada de la Iglesia."
+  }
+ },
+ "mismatch": []
+}

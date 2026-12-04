@@ -1,0 +1,280 @@
+{
+ "code": "pt",
+ "books": {
+  "genesis": {
+   "name": "Gênesis",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "exodus": {
+   "name": "Êxodo",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "leviticus": {
+   "name": "Levítico",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "numbers": {
+   "name": "Números",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "deuteronomy": {
+   "name": "Deuteronômio",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "joshua": {
+   "name": "Josué",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "judges": {
+   "name": "Juízes",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "ruth": {
+   "name": "Rute",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-samuel": {
+   "name": "1 Samuel",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-samuel": {
+   "name": "2 Samuel",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-kings": {
+   "name": "1 Reis",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-kings": {
+   "name": "2 Reis",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-chronicles": {
+   "name": "1 Crônicas",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-chronicles": {
+   "name": "2 Crônicas",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "ezra": {
+   "name": "Esdras",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "nehemiah": {
+   "name": "Neemias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "esther": {
+   "name": "Ester",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "job": {
+   "name": "Jó",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "psalms": {
+   "name": "Salmos",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "proverbs": {
+   "name": "Provérbios",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "ecclesiastes": {
+   "name": "Eclesiastes",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "song-of-solomon": {
+   "name": "Cantares de Salomão",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "isaiah": {
+   "name": "Isaías",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "jeremiah": {
+   "name": "Jeremias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "lamentations": {
+   "name": "Lamentações",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "ezekiel": {
+   "name": "Ezequiel",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "daniel": {
+   "name": "Daniel",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "hosea": {
+   "name": "Oseias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "joel": {
+   "name": "Joel",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "amos": {
+   "name": "Amós",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "obadiah": {
+   "name": "Obadias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "jonah": {
+   "name": "Jonas",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "micah": {
+   "name": "Miqueias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "nahum": {
+   "name": "Naum",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "habakkuk": {
+   "name": "Habacuque",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "zephaniah": {
+   "name": "Sofonias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "haggai": {
+   "name": "Ageu",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "zechariah": {
+   "name": "Zacarias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "malachi": {
+   "name": "Malaquias",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "matthew": {
+   "name": "Mateus",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "mark": {
+   "name": "Marcos",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "luke": {
+   "name": "Lucas",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "john": {
+   "name": "João",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "acts": {
+   "name": "Atos",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "romans": {
+   "name": "Romanos",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-corinthians": {
+   "name": "1 Coríntios",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-corinthians": {
+   "name": "2 Coríntios",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "galatians": {
+   "name": "Gálatas",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "ephesians": {
+   "name": "Efésios",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "philippians": {
+   "name": "Filipenses",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "colossians": {
+   "name": "Colossenses",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-thessalonians": {
+   "name": "1 Tessalonicenses",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-thessalonians": {
+   "name": "2 Tessalonicenses",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-timothy": {
+   "name": "1 Timóteo",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-timothy": {
+   "name": "2 Timóteo",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "titus": {
+   "name": "Tito",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "philemon": {
+   "name": "Filemom",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "hebrews": {
+   "name": "Hebreus",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "james": {
+   "name": "Tiago",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-peter": {
+   "name": "1 Pedro",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-peter": {
+   "name": "2 Pedro",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-john": {
+   "name": "1 João",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "2-john": {
+   "name": "2 João",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "3-john": {
+   "name": "3 João",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "jude": {
+   "name": "Judas",
+   "edition": "Bíblia Portuguesa Mundial"
+  },
+  "revelation": {
+   "name": "Apocalipse",
+   "edition": "Bíblia Portuguesa Mundial"
+  }
+ },
+ "editions": {
+  "Bíblia Portuguesa Mundial": {
+   "licence": "Public domain",
+   "url": "https://ebible.org/find/details.php?id=porbrbsl",
+   "volumes": [
+    "ot",
+    "nt"
+   ]
+  }
+ },
+ "mismatch": []
+}
