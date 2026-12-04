@@ -1,0 +1,51 @@
+{
+ "criteria": {
+  "ratio": 0.9,
+  "min_chars": 80,
+  "run_words": 12
+ },
+ "verses": 356,
+ "flagged": [],
+ "chapters": [
+  {
+   "chapter": 1,
+   "verses": 42,
+   "over_0_85": 9
+  },
+  {
+   "chapter": 2,
+   "verses": 31,
+   "over_0_85": 2
+  },
+  {
+   "chapter": 3,
+   "verses": 25,
+   "over_0_85": 7
+  },
+  {
+   "chapter": 4,
+   "verses": 32,
+   "over_0_85": 6
+  },
+  {
+   "chapter": 5,
+   "verses": 59,
+   "over_0_85": 12
+  },
+  {
+   "chapter": 6,
+   "verses": 68,
+   "over_0_85": 9
+  },
+  {
+   "chapter": 7,
+   "verses": 69,
+   "over_0_85": 14
+  },
+  {
+   "chapter": 8,
+   "verses": 30,
+   "over_0_85": 11
+  }
+ ]
+}

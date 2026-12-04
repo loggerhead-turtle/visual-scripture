@@ -22,12 +22,12 @@ from pathlib import Path
 
 
 def published_verses(page):
-    out = []
-    for m in re.finditer(r'<p class="verse"[^>]*>(.*?)</p>', page, re.S):
-        s = re.sub(r'<span class="verse-number">.*?</span>', '', m.group(1), flags=re.S)
+    out = {}
+    for m in re.finditer(r'<p class="verse(?: [^"]*)?"[^>]*\bid="p(\d+)"[^>]*>(.*?)</p>', page, re.S):
+        s = re.sub(r'<span class="verse-number">.*?</span>', '', m.group(2), flags=re.S)
         s = re.sub(r'<sup[^>]*>.*?</sup>', '', s, flags=re.S)
-        out.append(html.unescape(re.sub(r'<[^>]+>', '', s)).strip())
-    return out
+        out[int(m.group(1))] = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split())
+    return [out.get(i, '') for i in range(1, max(out, default=0) + 1)]
 
 
 def norm(s):
