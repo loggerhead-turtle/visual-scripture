@@ -264,6 +264,90 @@
   "revelation": {
    "name": "Apocalipse",
    "edition": "Bíblia Portuguesa Mundial"
+  },
+  "1-nephi": {
+   "name": "1 Néfi",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "2-nephi": {
+   "name": "2 Néfi",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "jacob": {
+   "name": "Jacó",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "enos": {
+   "name": "Enos",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "jarom": {
+   "name": "Jarom",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "omni": {
+   "name": "Ômni",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "words-of-mormon": {
+   "name": "Palavras de Mórmon",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "mosiah": {
+   "name": "Mosias",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "alma": {
+   "name": "Alma",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "helaman": {
+   "name": "Helamã",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "3-nephi": {
+   "name": "3 Néfi",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "4-nephi": {
+   "name": "4 Néfi",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "mormon": {
+   "name": "Mórmon",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "ether": {
+   "name": "Éter",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "moroni": {
+   "name": "Morôni",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "dc": {
+   "name": "Doutrina e Convênios",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "moses": {
+   "name": "Moisés",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "abraham": {
+   "name": "Abraão",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "js-matthew": {
+   "name": "Joseph Smith—Mateus",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "js-history": {
+   "name": "Joseph Smith—História",
+   "edition": "Tradução de estudo (Visual Scripture)"
+  },
+  "articles-of-faith": {
+   "name": "Regras de Fé",
+   "edition": "Tradução de estudo (Visual Scripture)"
   }
  },
  "editions": {
@@ -274,7 +358,26 @@
     "ot",
     "nt"
    ]
+  },
+  "Tradução de estudo (Visual Scripture)": {
+   "licence": "Study translation from the public-domain English text",
+   "url": null,
+   "volumes": [
+    "bom",
+    "dc",
+    "pgp"
+   ],
+   "unofficial": true,
+   "note": "Traduzida do inglês com auxílio de IA e revisada versículo por versículo para não reproduzir a tradução publicada da Igreja."
   }
  },
- "mismatch": []
+ "mismatch": [],
+ "verseNotes": {
+  "dc:20:73": "Oração de ordenança: para realizá-la, usem-se as palavras exatas do texto oficial da Igreja.",
+  "dc:20:77": "Oração de ordenança: para realizá-la, usem-se as palavras exatas do texto oficial da Igreja.",
+  "dc:20:79": "Oração de ordenança: para realizá-la, usem-se as palavras exatas do texto oficial da Igreja.",
+  "moroni:4:3": "Oração de ordenança: para realizá-la, usem-se as palavras exatas do texto oficial da Igreja.",
+  "moroni:5:2": "Oração de ordenança: para realizá-la, usem-se as palavras exatas do texto oficial da Igreja.",
+  "3-nephi:11:25": "Oração de ordenança: para realizá-la, usem-se as palavras exatas do texto oficial da Igreja."
+ }
 }

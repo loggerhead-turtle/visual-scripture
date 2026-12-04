@@ -1,0 +1,16 @@
+{
+ "criteria": {
+  "ratio": 0.9,
+  "min_chars": 80,
+  "run_words": 12
+ },
+ "verses": 13,
+ "flagged": [],
+ "chapters": [
+  {
+   "chapter": 1,
+   "verses": 13,
+   "over_0_85": 3
+  }
+ ]
+}
