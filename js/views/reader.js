@@ -5,6 +5,7 @@ import { HL_COLORS, applyHighlight, refreshFlags, decorateVerses } from '../stud
 import { markerPositions, markerHtml, buildFootnotePop, buildFootnotesSection } from '../footnotes.js';
 import { conferenceCard } from '../conference.js';
 import { officialChapterUrl, officialVerseUrl } from '../official-links.js';
+import { initialLang, loadSecond, l2ControlHtml, applySecond, setupSecondLanguage } from '../reader-l2.js';
 
 let observer = null;
 
@@ -16,9 +17,11 @@ export async function renderReader(el, slug, c, params) {
   c = Math.min(c, book.chapters);
   const vol = volumeOf(slug);
 
-  const [text, meta, ents, placesBom, placesHL, placesUSA, platesData, topicsData, commentary, conference] = await Promise.all([
+  // side-by-side second language (off unless chosen, or asked for with ?l2=)
+  const lang2 = initialLang(params);
+  const [text, meta, ents, placesBom, placesHL, placesUSA, platesData, topicsData, commentary, conference, second] = await Promise.all([
     loadText(slug), loadMeta(slug), entities(), loadPlaces(), loadPlacesHolyLand(), loadPlacesUSA(), loadPlates(), loadTopics(),
-    loadCommentary(slug, c), loadConference(slug, c),
+    loadCommentary(slug, c), loadConference(slug, c), lang2 ? loadSecond(lang2, slug, c) : null,
   ]);
   const topicById = {};
   if (topicsData && topicsData.topics) for (const t of topicsData.topics) topicById[t.id] = t;
@@ -167,6 +170,7 @@ export async function renderReader(el, slug, c, params) {
           <div class="chapter-meta study-row">
             ${hasNotes ? `<button type="button" class="pill link comm-pill" id="comm-toggle" aria-pressed="true" title="Plain-language notes beside each verse">💬 Commentary: <span>On</span></button>` : ''}
             ${officialUrl ? `<a class="pill link" href="${officialUrl}" target="_blank" rel="noopener noreferrer" title="This ${cw.toLowerCase()} on ChurchofJesusChrist.org, with the official footnotes">Official footnotes ↗</a>` : ''}
+            ${l2ControlHtml(lang2)}
           </div>
         </header>
         <div class="verses ${hasNotes ? 'has-comm' : ''}" id="verses">${versesHtml}</div>
@@ -223,6 +227,8 @@ export async function renderReader(el, slug, c, params) {
   const curBtn = el.querySelector('.toc-book.current');
   if (curBtn) curBtn.scrollIntoView({ block: 'center' });
 
+  applySecond(el, c, second);
+  setupSecondLanguage(el, slug, c, lang2);
   setupChapterBrowser(el, vol, book, c);
   setupRailDrawer(el);
   setupTocDrawer(el);
