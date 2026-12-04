@@ -5,7 +5,7 @@ import { HL_COLORS, applyHighlight, refreshFlags, decorateVerses } from '../stud
 import { markerPositions, markerHtml, buildFootnotePop, buildFootnotesSection } from '../footnotes.js';
 import { conferenceCard } from '../conference.js';
 import { officialChapterUrl, officialVerseUrl } from '../official-links.js';
-import { initialLang, loadSecond, l2ControlHtml, applySecond, setupSecondLanguage } from '../reader-l2.js';
+import { initialLang, loadSecond, l2ControlHtml, setupSecondLanguage } from '../reader-l2.js';
 
 let observer = null;
 
@@ -185,6 +185,9 @@ export async function renderReader(el, slug, c, params) {
           <span>Who's speaking</span>
           <button type="button" id="rail-close" aria-label="Close panel">✕</button>
         </div>
+        <div class="pane-bar" id="pane-bar" hidden></div>
+        <div class="rail-trans" id="rail-trans" role="tabpanel" tabindex="0" hidden></div>
+        <div class="rail-study" id="rail-study">
         <div class="speaker-card" id="speaker-card"></div>
         ${conf ? conf.html : ''}
         ${topicsCard}
@@ -197,6 +200,7 @@ export async function renderReader(el, slug, c, params) {
           <div class="mini-timeline" id="mini-tl"></div>
         </div>
         ${castCard}
+        </div>
       </aside>
       <button type="button" class="rail-handle" id="rail-handle" aria-expanded="false" aria-label="Show who is speaking, when and where" title="Who's speaking">
         <span class="rh-chev">‹</span>
@@ -227,8 +231,8 @@ export async function renderReader(el, slug, c, params) {
   const curBtn = el.querySelector('.toc-book.current');
   if (curBtn) curBtn.scrollIntoView({ block: 'center' });
 
-  applySecond(el, c, second);
-  setupSecondLanguage(el, slug, c, lang2);
+  // paints the second language beside the verses or in the right pane, and wires its controls
+  setupSecondLanguage(el, slug, c, lang2, second);
   setupChapterBrowser(el, vol, book, c);
   setupRailDrawer(el);
   setupTocDrawer(el);
