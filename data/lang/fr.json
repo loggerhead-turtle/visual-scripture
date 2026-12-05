@@ -264,6 +264,90 @@
   "revelation": {
    "name": "Apocalypse",
    "edition": "Louis Segond 1910"
+  },
+  "1-nephi": {
+   "name": "1 Néphi",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "2-nephi": {
+   "name": "2 Néphi",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "jacob": {
+   "name": "Jacob",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "enos": {
+   "name": "Énos",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "jarom": {
+   "name": "Jarom",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "omni": {
+   "name": "Omni",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "words-of-mormon": {
+   "name": "Paroles de Mormon",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "mosiah": {
+   "name": "Mosiah",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "alma": {
+   "name": "Alma",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "helaman": {
+   "name": "Hélaman",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "3-nephi": {
+   "name": "3 Néphi",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "4-nephi": {
+   "name": "4 Néphi",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "mormon": {
+   "name": "Mormon",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "ether": {
+   "name": "Éther",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "moroni": {
+   "name": "Moroni",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "dc": {
+   "name": "Doctrine et Alliances",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "moses": {
+   "name": "Moïse",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "abraham": {
+   "name": "Abraham",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "js-matthew": {
+   "name": "Joseph Smith, Matthieu",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "js-history": {
+   "name": "Joseph Smith, Histoire",
+   "edition": "Traduction d’étude (Visual Scripture)"
+  },
+  "articles-of-faith": {
+   "name": "Articles de foi",
+   "edition": "Traduction d’étude (Visual Scripture)"
   }
  },
  "editions": {
@@ -274,7 +358,26 @@
     "ot",
     "nt"
    ]
+  },
+  "Traduction d’étude (Visual Scripture)": {
+   "licence": "Study translation from the public-domain English text",
+   "url": null,
+   "volumes": [
+    "bom",
+    "dc",
+    "pgp"
+   ],
+   "unofficial": true,
+   "note": "Traduite de l’anglais avec l’aide de l’IA et vérifiée verset par verset pour ne pas reproduire la traduction publiée de l’Église."
   }
  },
- "mismatch": []
+ "mismatch": [],
+ "verseNotes": {
+  "dc:20:73": "Prière d’ordonnance : pour l’accomplir, utilisez les paroles exactes du texte officiel de l’Église.",
+  "dc:20:77": "Prière d’ordonnance : pour l’accomplir, utilisez les paroles exactes du texte officiel de l’Église.",
+  "dc:20:79": "Prière d’ordonnance : pour l’accomplir, utilisez les paroles exactes du texte officiel de l’Église.",
+  "moroni:4:3": "Prière d’ordonnance : pour l’accomplir, utilisez les paroles exactes du texte officiel de l’Église.",
+  "moroni:5:2": "Prière d’ordonnance : pour l’accomplir, utilisez les paroles exactes du texte officiel de l’Église.",
+  "3-nephi:11:25": "Prière d’ordonnance : pour l’accomplir, utilisez les paroles exactes du texte officiel de l’Église."
+ }
 }
