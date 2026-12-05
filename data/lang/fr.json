@@ -1,0 +1,280 @@
+{
+ "code": "fr",
+ "books": {
+  "genesis": {
+   "name": "Genèse",
+   "edition": "Louis Segond 1910"
+  },
+  "exodus": {
+   "name": "Exode",
+   "edition": "Louis Segond 1910"
+  },
+  "leviticus": {
+   "name": "Lévitique",
+   "edition": "Louis Segond 1910"
+  },
+  "numbers": {
+   "name": "Nombres",
+   "edition": "Louis Segond 1910"
+  },
+  "deuteronomy": {
+   "name": "Deutéronome",
+   "edition": "Louis Segond 1910"
+  },
+  "joshua": {
+   "name": "Josué",
+   "edition": "Louis Segond 1910"
+  },
+  "judges": {
+   "name": "Juges",
+   "edition": "Louis Segond 1910"
+  },
+  "ruth": {
+   "name": "Ruth",
+   "edition": "Louis Segond 1910"
+  },
+  "1-samuel": {
+   "name": "1 Samuel",
+   "edition": "Louis Segond 1910"
+  },
+  "2-samuel": {
+   "name": "2 Samuel",
+   "edition": "Louis Segond 1910"
+  },
+  "1-kings": {
+   "name": "1 Rois",
+   "edition": "Louis Segond 1910"
+  },
+  "2-kings": {
+   "name": "2 Rois",
+   "edition": "Louis Segond 1910"
+  },
+  "1-chronicles": {
+   "name": "1 Chroniques",
+   "edition": "Louis Segond 1910"
+  },
+  "2-chronicles": {
+   "name": "2 Chroniques",
+   "edition": "Louis Segond 1910"
+  },
+  "ezra": {
+   "name": "Esdras",
+   "edition": "Louis Segond 1910"
+  },
+  "nehemiah": {
+   "name": "Néhémie",
+   "edition": "Louis Segond 1910"
+  },
+  "esther": {
+   "name": "Esther",
+   "edition": "Louis Segond 1910"
+  },
+  "job": {
+   "name": "Job",
+   "edition": "Louis Segond 1910"
+  },
+  "psalms": {
+   "name": "Psaumes",
+   "edition": "Louis Segond 1910"
+  },
+  "proverbs": {
+   "name": "Proverbes",
+   "edition": "Louis Segond 1910"
+  },
+  "ecclesiastes": {
+   "name": "Ecclésiaste",
+   "edition": "Louis Segond 1910"
+  },
+  "song-of-solomon": {
+   "name": "Cantique des Cantiques",
+   "edition": "Louis Segond 1910"
+  },
+  "isaiah": {
+   "name": "Ésaïe",
+   "edition": "Louis Segond 1910"
+  },
+  "jeremiah": {
+   "name": "Jérémie",
+   "edition": "Louis Segond 1910"
+  },
+  "lamentations": {
+   "name": "Lamentations",
+   "edition": "Louis Segond 1910"
+  },
+  "ezekiel": {
+   "name": "Ézéchiel",
+   "edition": "Louis Segond 1910"
+  },
+  "daniel": {
+   "name": "Daniel",
+   "edition": "Louis Segond 1910"
+  },
+  "hosea": {
+   "name": "Osée",
+   "edition": "Louis Segond 1910"
+  },
+  "joel": {
+   "name": "Joël",
+   "edition": "Louis Segond 1910"
+  },
+  "amos": {
+   "name": "Amos",
+   "edition": "Louis Segond 1910"
+  },
+  "obadiah": {
+   "name": "Abdias",
+   "edition": "Louis Segond 1910"
+  },
+  "jonah": {
+   "name": "Jonas",
+   "edition": "Louis Segond 1910"
+  },
+  "micah": {
+   "name": "Michée",
+   "edition": "Louis Segond 1910"
+  },
+  "nahum": {
+   "name": "Nahum",
+   "edition": "Louis Segond 1910"
+  },
+  "habakkuk": {
+   "name": "Habacuc",
+   "edition": "Louis Segond 1910"
+  },
+  "zephaniah": {
+   "name": "Sophonie",
+   "edition": "Louis Segond 1910"
+  },
+  "haggai": {
+   "name": "Aggée",
+   "edition": "Louis Segond 1910"
+  },
+  "zechariah": {
+   "name": "Zacharie",
+   "edition": "Louis Segond 1910"
+  },
+  "malachi": {
+   "name": "Malachie",
+   "edition": "Louis Segond 1910"
+  },
+  "matthew": {
+   "name": "Matthieu",
+   "edition": "Louis Segond 1910"
+  },
+  "mark": {
+   "name": "Marc",
+   "edition": "Louis Segond 1910"
+  },
+  "luke": {
+   "name": "Luc",
+   "edition": "Louis Segond 1910"
+  },
+  "john": {
+   "name": "Jean",
+   "edition": "Louis Segond 1910"
+  },
+  "acts": {
+   "name": "Actes",
+   "edition": "Louis Segond 1910"
+  },
+  "romans": {
+   "name": "Romains",
+   "edition": "Louis Segond 1910"
+  },
+  "1-corinthians": {
+   "name": "1 Corinthiens",
+   "edition": "Louis Segond 1910"
+  },
+  "2-corinthians": {
+   "name": "2 Corinthiens",
+   "edition": "Louis Segond 1910"
+  },
+  "galatians": {
+   "name": "Galates",
+   "edition": "Louis Segond 1910"
+  },
+  "ephesians": {
+   "name": "Éphésiens",
+   "edition": "Louis Segond 1910"
+  },
+  "philippians": {
+   "name": "Philippiens",
+   "edition": "Louis Segond 1910"
+  },
+  "colossians": {
+   "name": "Colossiens",
+   "edition": "Louis Segond 1910"
+  },
+  "1-thessalonians": {
+   "name": "1 Thessaloniciens",
+   "edition": "Louis Segond 1910"
+  },
+  "2-thessalonians": {
+   "name": "2 Thessaloniciens",
+   "edition": "Louis Segond 1910"
+  },
+  "1-timothy": {
+   "name": "1 Timothée",
+   "edition": "Louis Segond 1910"
+  },
+  "2-timothy": {
+   "name": "2 Timothée",
+   "edition": "Louis Segond 1910"
+  },
+  "titus": {
+   "name": "Tite",
+   "edition": "Louis Segond 1910"
+  },
+  "philemon": {
+   "name": "Philémon",
+   "edition": "Louis Segond 1910"
+  },
+  "hebrews": {
+   "name": "Hébreux",
+   "edition": "Louis Segond 1910"
+  },
+  "james": {
+   "name": "Jacques",
+   "edition": "Louis Segond 1910"
+  },
+  "1-peter": {
+   "name": "1 Pierre",
+   "edition": "Louis Segond 1910"
+  },
+  "2-peter": {
+   "name": "2 Pierre",
+   "edition": "Louis Segond 1910"
+  },
+  "1-john": {
+   "name": "1 Jean",
+   "edition": "Louis Segond 1910"
+  },
+  "2-john": {
+   "name": "2 Jean",
+   "edition": "Louis Segond 1910"
+  },
+  "3-john": {
+   "name": "3 Jean",
+   "edition": "Louis Segond 1910"
+  },
+  "jude": {
+   "name": "Jude",
+   "edition": "Louis Segond 1910"
+  },
+  "revelation": {
+   "name": "Apocalypse",
+   "edition": "Louis Segond 1910"
+  }
+ },
+ "editions": {
+  "Louis Segond 1910": {
+   "licence": "Public domain",
+   "url": "https://ebible.org/find/details.php?id=fraLSG",
+   "volumes": [
+    "ot",
+    "nt"
+   ]
+  }
+ },
+ "mismatch": []
+}
