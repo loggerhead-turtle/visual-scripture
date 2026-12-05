@@ -6,6 +6,7 @@ import { markerPositions, markerHtml, buildFootnotePop, buildFootnotesSection } 
 import { conferenceCard } from '../conference.js';
 import { officialChapterUrl, officialVerseUrl } from '../official-links.js';
 import { initialLang, loadSecond, l2ControlHtml, setupSecondLanguage } from '../reader-l2.js';
+import { initialCommLang, storeCommLang, loadCommTranslation, commView, commUi, commLangControlHtml, paintCommNote, setupCommLangControl } from '../reader-comm.js';
 
 let observer = null;
 
@@ -19,9 +20,12 @@ export async function renderReader(el, slug, c, params) {
 
   // side-by-side second language (off unless chosen, or asked for with ?l2=)
   const lang2 = initialLang(params);
-  const [text, meta, ents, placesBom, placesHL, placesUSA, platesData, topicsData, commentary, conference, second] = await Promise.all([
+  // the language of our own commentary: the reader's choice, else it follows lang2
+  let commLang = initialCommLang(lang2);
+  const [text, meta, ents, placesBom, placesHL, placesUSA, platesData, topicsData, commentary, conference, second, commTr] = await Promise.all([
     loadText(slug), loadMeta(slug), entities(), loadPlaces(), loadPlacesHolyLand(), loadPlacesUSA(), loadPlates(), loadTopics(),
     loadCommentary(slug, c), loadConference(slug, c), lang2 ? loadSecond(lang2, slug, c) : null,
+    commLang !== 'en' ? loadCommTranslation(commLang, slug, c) : null,
   ]);
   const topicById = {};
   if (topicsData && topicsData.topics) for (const t of topicsData.topics) topicById[t.id] = t;
@@ -47,6 +51,11 @@ export async function renderReader(el, slug, c, params) {
   const notes = Array.isArray(commentary) ? commentary : null;
   const hasNotes = !!notes && notes.some(e => e && e.n);
   const officialUrl = officialChapterUrl(slug, c);
+  // the commentary as shown: English with each translated piece swapped in
+  let view = commView(commLang, notes, cm, commTr);
+  const fnUi = () => ({ lang: view.lang, see: commUi(view.lang).see });
+  const synLabel = () => commUi(view.synopsis.lang).synopsis;
+  const hasCommLang = hasNotes || !!cm.title || !!cm.synopsis || (cm.segments || []).some(s => s && s.note);
 
   const bookColor = s => {
     const all = [].concat(platesData.books || [],
@@ -96,10 +105,10 @@ export async function renderReader(el, slug, c, params) {
     const markers = markerPositions(v, entry && entry.f);
     return `<div class="vrow" data-v="${i + 1}">
       <p class="verse" id="v${i + 1}" data-v="${i + 1}"><span class="vnum">${i + 1}</span>${linkifyVerse(v, nameMap, markers, i + 1)}</p>
-      ${entry && entry.n ? `<div class="vcomm"><span class="vcomm-v">${i + 1}</span>${esc(entry.n)}</div>` : ''}
+      ${entry && entry.n ? `<div class="vcomm" lang="${esc(view.notes[i].nl)}"><span class="vcomm-v">${i + 1}</span><span class="vcomm-t">${esc(view.notes[i].n)}</span></div>` : ''}
     </div>`;
   }).join('');
-  const footnotesHtml = buildFootnotesSection(slug, c, notes, cw);
+  const footnotesHtml = buildFootnotesSection(slug, c, view.notes, cw, fnUi());
 
   const themeIds = cm.themes || [];
   const themes = themeIds.map(t => `<a class="pill link" href="#/index?topic=${esc(t)}">✦ ${esc((topicById[t] || {}).name || themeName(t))}</a>`).join('');
@@ -157,8 +166,8 @@ export async function renderReader(el, slug, c, params) {
         <header class="chapter-head">
           <div class="crumbs">${esc(vol.name)} · ${pk.short || ''}${cm.years ? ' · ' + esc(cm.years) : ''}</div>
           <h1>${chapterLabel(slug, c)}</h1>
-          ${cm.title ? `<h2 class="ctitle">${esc(cm.title)}</h2>` : ''}
-          ${cm.synopsis ? `<div class="synopsis"><strong style="color:var(--gold-dim)">Synopsis — </strong>${esc(cm.synopsis)}</div>` : (meta.stub ? '<div class="synopsis" style="border-left-color:var(--line)">Study notes for this chapter are still being illuminated — the full text is below.</div>' : '')}
+          ${cm.title ? `<h2 class="ctitle" id="ctitle" lang="${esc(view.title.lang)}">${esc(view.title.t)}</h2>` : ''}
+          ${cm.synopsis ? `<div class="synopsis" id="synopsis" lang="${esc(view.synopsis.lang)}"><strong style="color:var(--gold-dim)"><span class="syn-k">${esc(synLabel())}</span> — </strong><span class="syn-t">${esc(view.synopsis.t)}</span></div>` : (meta.stub ? '<div class="synopsis" style="border-left-color:var(--line)">Study notes for this chapter are still being illuminated — the full text is below.</div>' : '')}
           <div class="chapter-meta">
             <button type="button" class="pill link bm-pill" id="bm-chapter">🔖 <span>Bookmark</span></button>
             <a class="pill link" href="#/plates?p=${esc(platesKey)}"><span class="dot" style="background:${safeColor(pk.color)}"></span>${esc(pk.short || 'Record')}</a>
@@ -171,6 +180,7 @@ export async function renderReader(el, slug, c, params) {
             ${hasNotes ? `<button type="button" class="pill link comm-pill" id="comm-toggle" aria-pressed="true" title="Plain-language notes beside each verse">💬 Commentary: <span>On</span></button>` : ''}
             ${officialUrl ? `<a class="pill link" href="${officialUrl}" target="_blank" rel="noopener noreferrer" title="This ${cw.toLowerCase()} on ChurchofJesusChrist.org, with the official footnotes">Official footnotes ↗</a>` : ''}
             ${l2ControlHtml(lang2)}
+            ${hasCommLang ? commLangControlHtml(commLang) : ''}
           </div>
         </header>
         <div class="verses ${hasNotes ? 'has-comm' : ''}" id="verses">${versesHtml}</div>
@@ -238,7 +248,7 @@ export async function renderReader(el, slug, c, params) {
   setupTocDrawer(el);
   setupStudyTools(el, slug, c, book, cm);
   setupCommentaryToggle(el);
-  setupFootnotes(el, slug, c, notes);
+  setupFootnotes(el, slug, c, () => view.notes, fnUi);
   const confCtl = conf ? conf.setup(el) : null;
 
   renderMiniTimeline(el.querySelector('#mini-tl'), cm.yearNum, { id: eraVol });
@@ -262,8 +272,62 @@ export async function renderReader(el, slug, c, params) {
       }
     });
   };
-  setSegment(segmentFor(cm, 1) || defaultSeg(meta, verses.length));
+  // segments carry their note in the commentary language (see commView)
+  let topVerse = 1;
+  const segAt = v => segmentFor({ segments: view.segments }, v) || defaultSeg(meta, verses.length);
+  setSegment(segAt(1));
   if (confCtl) confCtl.setVerse(1);
+
+  // ---- commentary language: repaint the notes in place, English text untouched ----
+  paintCommNote(el, view, commLang);
+  const paintComm = () => {
+    // hold the reader's place: the verse at the top of the window stays put
+    const anchor = [...el.querySelectorAll('.verse')].find(p => p.getBoundingClientRect().bottom > 70);
+    const before = anchor && window.scrollY > 0 ? anchor.getBoundingClientRect().top : null;
+    const title = el.querySelector('#ctitle');
+    if (title) { title.textContent = view.title.t; title.setAttribute('lang', view.title.lang); }
+    const syn = el.querySelector('#synopsis');
+    if (syn) {
+      syn.setAttribute('lang', view.synopsis.lang);
+      syn.querySelector('.syn-k').textContent = synLabel();
+      syn.querySelector('.syn-t').textContent = view.synopsis.t;
+    }
+    el.querySelectorAll('#verses .vrow').forEach(row => {
+      const entry = view.notes && view.notes[+row.dataset.v - 1];
+      const box = row.querySelector('.vcomm');
+      if (!entry || !box) return;
+      box.setAttribute('lang', entry.nl);
+      box.querySelector('.vcomm-t').textContent = entry.n;
+    });
+    el.querySelectorAll('#verses .fnpop').forEach(p => p.remove());
+    const sec = el.querySelector('#footnotes');
+    if (sec) sec.outerHTML = buildFootnotesSection(slug, c, view.notes, cw, fnUi());
+    activeSeg = undefined;
+    setSegment(segAt(topVerse));
+    paintCommNote(el, view, commLang);
+    if (before != null) window.scrollBy({ top: anchor.getBoundingClientRect().top - before, behavior: 'instant' });
+    // the notes changed height: let the side pane re-align its verses to the English
+    window.dispatchEvent(new Event('resize'));
+  };
+  let commTicket = 0;
+  const showCommLang = async code => {
+    commLang = code;
+    storeCommLang(code);
+    const my = ++commTicket;
+    const tr = code !== 'en' ? await loadCommTranslation(code, slug, c) : null;
+    if (my !== commTicket || !el.contains(cardEl)) return; // superseded, or the reader moved on
+    view = commView(code, notes, cm, tr);
+    paintComm();
+  };
+  const commCtl = setupCommLangControl(el, commLang, showCommLang);
+  // choosing a side-by-side language brings the commentary along (turning it off does not)
+  const l2Ctl = el.querySelector('#l2-ctl');
+  if (l2Ctl && commCtl) l2Ctl.addEventListener('vs:l2', e => {
+    const code = e.detail && e.detail.code;
+    if (!code || code === commLang) return;
+    commCtl.set(code);
+    showCommLang(code);
+  });
 
   // remember where this profile is reading (debounced — fires as you scroll)
   let lrTimer = null;
@@ -281,7 +345,8 @@ export async function renderReader(el, slug, c, params) {
     }
     if (visible.size) {
       const top = Math.min(...visible);
-      setSegment(segmentFor(cm, top) || defaultSeg(meta, verses.length));
+      topVerse = top;
+      setSegment(segAt(top));
       if (confCtl) confCtl.setVerse(top);
       saveLastRead(top);
     }
@@ -552,9 +617,10 @@ function setupCommentaryToggle(el) {
 }
 
 /* ---- footnotes: tap a lettered marker to see that note under the verse -- */
-function setupFootnotes(el, slug, c, notes) {
+// getNotes()/getUi() give the notes in the commentary language now showing
+function setupFootnotes(el, slug, c, getNotes, getUi) {
   const versesEl = el.querySelector('#verses');
-  if (!versesEl || !notes) return;
+  if (!versesEl || !getNotes()) return;
   let openPop = null;
   const close = () => { if (openPop) { openPop.remove(); openPop = null; } };
   // keyboard: Enter/Space on a marker acts like a tap
@@ -574,12 +640,12 @@ function setupFootnotes(el, slug, c, notes) {
     const p = btn.closest('.verse');
     const v = +p.dataset.v;
     const letter = btn.textContent.trim();
-    const entry = notes[v - 1];
+    const entry = getNotes()[v - 1];
     const f = entry && entry.f && entry.f[+btn.dataset.i];
-    const same = openPop && openPop.dataset.fn === btn.dataset.fn;
+    const same = openPop && openPop.isConnected && openPop.dataset.fn === btn.dataset.fn;
     close();
     if (same || !f) return;
-    openPop = buildFootnotePop(slug, c, v, letter, f);
+    openPop = buildFootnotePop(slug, c, v, letter, f, getUi());
     openPop.dataset.fn = btn.dataset.fn;
     // sits right under the verse, inside the verse column — the study-tools
     // popover (if open) stays where it is
@@ -607,7 +673,7 @@ function renderSpeakerCard(cardEl, seg, ents, meta) {
         <div class="who">${aud ? esc(aud.name) : esc(seg.to || '')}</div>
       </a>
     </div>
-    ${seg.note ? `<div class="sc-note">${esc(seg.note)}</div>` : ''}
+    ${seg.note ? `<div class="sc-note"${seg.noteLang ? ` lang="${esc(seg.noteLang)}"` : ''}>${esc(seg.note)}</div>` : ''}
     <div class="sc-verses">Voices change as you scroll — from ${esc(meta.book)}'s segment notes.</div>`;
 }
 

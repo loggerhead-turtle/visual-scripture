@@ -129,8 +129,9 @@ Any mapped character instantly shows that image everywhere (reader cards, cast, 
   all date from before 1931 (the newest is D&C 138, from 1918) and are in the public domain in the
   US. Only the verse text is included — none of the copyrighted study helps from the Church's
   editions (chapter summaries, section introductions, footnotes, Topical Guide, Bible Dictionary).
-- Side-by-side languages: the Spanish Bible is the Reina-Valera 1909 and the Portuguese Bible is
-  the Bíblia Portuguesa Mundial, both public domain (eBible.org). The Church's own translations
+- Side-by-side languages: the Spanish Bible is the Reina-Valera 1909, the Portuguese Bible is
+  the Bíblia Portuguesa Mundial and the French Bible is the Louis Segond 1910, all public domain
+  (eBible.org), with verses realigned to the King James numbering where the editions differ. The Church's own translations
   of the Book of Mormon, Doctrine and Covenants and Pearl of Great Price are copyrighted, so the
   reader shows clearly labelled, unofficial study translations instead, translated from the
   public-domain English with AI. Every verse was checked with `scripts/check-similarity.py`
@@ -139,6 +140,10 @@ Any mapped character instantly shows that image everywhere (reader cards, cast, 
   reworded independently. The record of each check is in `data/lang/checks/`. Ordinance prayers
   carry a note to use the Church's official words. Where no study translation exists, the reader
   links to the Church's edition.
+- Commentary languages: the site's own chapter titles, synopses, speaker notes, verse notes and
+  word glosses are also available in Spanish, Portuguese and French (`data/commentary-<lang>/`,
+  `data/meta-<lang>/`), translated from the English with AI. Choose the language in the reader;
+  anything not yet translated falls back to English.
 - Synopses, chronology, the internal map, and all visualizations are original study aids —
   not official publications of The Church of Jesus Christ of Latter-day Saints.
 - Jaredite dates are approximations; the record gives genealogy, not years. Dates elsewhere
