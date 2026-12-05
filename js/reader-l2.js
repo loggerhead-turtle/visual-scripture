@@ -456,6 +456,8 @@ export function setupSecondLanguage(el, slug, c, active, second = null) {
     syncUrl(code);
     paneView = 'trans';
     paint();
+    // the reader view listens: the commentary language follows a newly chosen language
+    ctl.dispatchEvent(new CustomEvent('vs:l2', { detail: { code } }));
     const my = ++ticket;
     const got = code ? await loadSecond(code, slug, c) : null;
     if (my !== ticket || !el.contains(ctl)) return; // superseded, or the reader moved on
