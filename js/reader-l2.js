@@ -121,6 +121,13 @@ const STR = {
     open: (name, c) => `Ler ${name} ${c} em português`,
     unofficial: 'Tradução de estudo não oficial. Não é a tradução de A Igreja de Jesus Cristo dos Santos dos Últimos Dias.',
   },
+  fr: {
+    title: (name, c) => `${name} ${c} en français`,
+    body: unit => `La traduction de ce livre publiée par l’Église est protégée par le droit d’auteur ; nous ne pouvons donc pas l’afficher ici. Vous pouvez lire ${unit} en français sur ChurchofJesusChrist.org ; le texte anglais continue ci-dessous.`,
+    unit: 'ce chapitre', unitDc: 'cette section',
+    open: (name, c) => `Lire ${name} ${c} en français`,
+    unofficial: 'Traduction d’étude non officielle. Ce n’est pas la traduction de L’Église de Jésus-Christ des Saints des Derniers Jours.',
+  },
 };
 
 function creditHtml(ed) {

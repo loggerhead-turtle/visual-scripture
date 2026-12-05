@@ -13,6 +13,7 @@ import { bookBySlug, volumeOf } from './data.js';
 export const LANGS = [
   { code: 'es', name: 'Spanish', native: 'Español', church: 'spa' },
   { code: 'pt', name: 'Portuguese', native: 'Português', church: 'por' },
+  { code: 'fr', name: 'French', native: 'Français', church: 'fra' },
 ];
 export const langByCode = code => LANGS.find(l => l.code === code) || null;
 
@@ -31,6 +32,13 @@ const NAMES = {
     '4-nephi': '4 Néfi', mormon: 'Mórmon', ether: 'Éter', moroni: 'Morôni', dc: 'Doutrina e Convênios',
     moses: 'Moisés', abraham: 'Abraão', 'js-matthew': 'Joseph Smith—Mateus', 'js-history': 'Joseph Smith—História',
     'articles-of-faith': 'Regras de Fé',
+  },
+  fr: {
+    '1-nephi': '1 Néphi', '2-nephi': '2 Néphi', jacob: 'Jacob', enos: 'Énos', jarom: 'Jarom', omni: 'Omni',
+    'words-of-mormon': 'Paroles de Mormon', mosiah: 'Mosiah', alma: 'Alma', helaman: 'Hélaman', '3-nephi': '3 Néphi',
+    '4-nephi': '4 Néphi', mormon: 'Mormon', ether: 'Éther', moroni: 'Moroni', dc: 'Doctrine et Alliances',
+    moses: 'Moïse', abraham: 'Abraham', 'js-matthew': 'Joseph Smith, Matthieu', 'js-history': 'Joseph Smith, Histoire',
+    'articles-of-faith': 'Articles de foi',
   },
 };
 
