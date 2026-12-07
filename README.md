@@ -140,10 +140,10 @@ Any mapped character instantly shows that image everywhere (reader cards, cast, 
   reworded independently. The record of each check is in `data/lang/checks/`. Ordinance prayers
   carry a note to use the Church's official words. Where no study translation exists, the reader
   links to the Church's edition.
-- Commentary languages: the site's own chapter titles, synopses, speaker notes, verse notes and
-  word glosses are also available in Spanish, Portuguese and French (`data/commentary-<lang>/`,
-  `data/meta-<lang>/`), translated from the English with AI. Choose the language in the reader;
-  anything not yet translated falls back to English.
+- Commentary languages: the site's own chapter titles, synopses and speaker notes are also available
+  in Spanish, Portuguese and French (`data/meta-<lang>/`), translated from the English with AI.
+  The verse notes are being rewritten in English first and will be translated after. Choose the
+  language in the reader; anything not yet translated falls back to English.
 - Synopses, chronology, the internal map, and all visualizations are original study aids —
   not official publications of The Church of Jesus Christ of Latter-day Saints.
 - Jaredite dates are approximations; the record gives genealogy, not years. Dates elsewhere
