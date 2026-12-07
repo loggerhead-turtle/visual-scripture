@@ -7,7 +7,14 @@
 //   data/commentary-<lang>/<slug>/<c>.json   same shape as data/commentary/;
 //                                            n and g translated, w (the
 //                                            English word a note hangs on)
-//                                            and r (references) unchanged
+//                                            and r (references) unchanged.
+//                                            Format 2 ({ fmt: 2, ch, v }, see
+//                                            js/notes.js): the "t" of each
+//                                            note in ch and in a verse's x is
+//                                            translated, matched to the
+//                                            English note by position; kinds,
+//                                            "at" phrases and sources stay
+//                                            with the English file
 //   data/meta-<lang>/<slug>.json             { chapters: { "<c>": { title,
 //                                            synopsis, notes: [one per
 //                                            English segment, in order] } } }
@@ -54,12 +61,17 @@ async function metaChapter(code, slug, c) {
   const ch = Array.isArray(chapters) ? (chapters.find(x => x && x.c === c) || null) : chapters[String(c)];
   return ch && typeof ch === 'object' ? ch : null;
 }
-// { comm: [per verse] | null, meta: { title, synopsis, notes } | null } for one chapter
+// { comm: [per verse] | null, ch: [chapter notes] | null, meta: { title, synopsis, notes } | null } for one chapter
 export async function loadCommTranslation(code, slug, c) {
   if (!langByCode(code)) return null;
   try {
     const [comm, meta] = await Promise.all([get(`data/commentary-${code}/${slug}/${c}.json`), metaChapter(code, slug, c)]);
-    return { comm: Array.isArray(comm) ? comm : null, meta };
+    const fmt2 = comm && !Array.isArray(comm) && comm.fmt === 2;
+    return {
+      comm: Array.isArray(comm) ? comm : (fmt2 && Array.isArray(comm.v) ? comm.v : null),
+      ch: fmt2 && Array.isArray(comm.ch) ? comm.ch : null,
+      meta,
+    };
   } catch (e) {
     return null;
   }
@@ -70,10 +82,12 @@ const text = v => (typeof v === 'string' && v.trim() ? v : null);
 // What the reader shows for one chapter in one commentary language: the
 // English material with every translated piece swapped in.
 //   notes[i]   = English entry + { n, nl }   and  f[j] + { g, gl }
+//                and, in format 2, x[j] + { t, tl }
+//   ch[j]      = English chapter note + { t, tl }   (format 2; chEn is its "ch")
 //   title / synopsis = { t, lang }
 //   segments[i] = English segment + { note, noteLang }
 //   state: 'all' | 'some' | 'none' — how much of it is in the language asked for
-export function commView(code, notesEn, cm, tr) {
+export function commView(code, notesEn, cm, tr, chEn) {
   const lang = code !== 'en' && langByCode(code) ? code : 'en';
   const want = lang !== 'en';
   let total = 0, done = 0;
@@ -86,6 +100,14 @@ export function commView(code, notesEn, cm, tr) {
   };
   const trComm = (tr && tr.comm) || [];
   const trMeta = (tr && tr.meta) || {};
+  // format-2 notes: the translation of note j is note j of the same list
+  const pickNotes = (list, trList) => {
+    const tl = Array.isArray(trList) ? trList : [];
+    return list.map((x, j) => {
+      const t = pick(tl[j] && typeof tl[j] === 'object' ? tl[j].t : null, x.t);
+      return { ...x, t: t.t, tl: t.lang };
+    });
+  };
   const notes = notesEn ? notesEn.map((e, i) => {
     if (!e || typeof e !== 'object') return e;
     const t = trComm[i] && typeof trComm[i] === 'object' ? trComm[i] : {};
@@ -98,8 +120,12 @@ export function commView(code, notesEn, cm, tr) {
       const g = pick(m && m.g, x.g);
       return { ...x, g: g.t, gl: g.lang };
     }) : e.f;
-    return { ...e, n: n.t, nl: n.lang, f };
+    const out = { ...e, f };
+    if (e.n != null) { out.n = n.t; out.nl = n.lang; }
+    if (Array.isArray(e.x)) out.x = pickNotes(e.x, t.x);
+    return out;
   }) : null;
+  const ch = Array.isArray(chEn) ? pickNotes(chEn, tr && tr.ch) : [];
   const segNotes = Array.isArray(trMeta.notes) ? trMeta.notes : [];
   const segments = (cm.segments || []).map((s, i) => {
     const n = pick(segNotes[i], s.note);
@@ -108,24 +134,30 @@ export function commView(code, notesEn, cm, tr) {
   const title = pick(trMeta.title, cm.title);
   const synopsis = pick(trMeta.synopsis, cm.synopsis);
   const state = !want || !total || done === total ? 'all' : (done ? 'some' : 'none');
-  return { lang, notes, segments, title, synopsis, state };
+  return { lang, notes, ch, segments, title, synopsis, state };
 }
 
 // ---- the few interface words that sit inside the commentary itself ----
 const UI = {
-  en: { synopsis: 'Synopsis', see: 'See' },
+  en: {
+    synopsis: 'Synopsis', see: 'See', notes: 'Notes',
+    kinds: { lang: 'Language', lit: 'Literary', hist: 'Historical', xref: 'Prophets in conversation', sch: 'Scholarship' },
+  },
   es: {
-    synopsis: 'Sinopsis', see: 'Véase',
+    synopsis: 'Sinopsis', see: 'Véase', notes: 'Notas', across: 'Visión de conjunto',
+    kinds: { lang: 'Lengua', lit: 'Literario', hist: 'Histórico', xref: 'Profetas en diálogo', sch: 'Estudios' },
     none: 'Este comentario aún no está disponible en español; se muestra en inglés.',
     some: 'Algunas notas aún no están traducidas y se muestran en inglés.',
   },
   pt: {
-    synopsis: 'Sinopse', see: 'Ver',
+    synopsis: 'Sinopse', see: 'Ver', notes: 'Notas', across: 'Visão de conjunto',
+    kinds: { lang: 'Língua', lit: 'Literário', hist: 'Histórico', xref: 'Profetas em diálogo', sch: 'Estudos' },
     none: 'Este comentário ainda não está disponível em português; é mostrado em inglês.',
     some: 'Algumas notas ainda não foram traduzidas e são mostradas em inglês.',
   },
   fr: {
-    synopsis: 'Synopsis', see: 'Voir',
+    synopsis: 'Synopsis', see: 'Voir', notes: 'Notes', across: 'Vue d’ensemble',
+    kinds: { lang: 'Langue', lit: 'Littéraire', hist: 'Historique', xref: 'Prophètes en dialogue', sch: 'Recherche' },
     none: 'Ce commentaire n’est pas encore disponible en français ; il est affiché en anglais.',
     some: 'Certaines notes ne sont pas encore traduites et sont affichées en anglais.',
   },

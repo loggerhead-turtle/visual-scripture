@@ -144,6 +144,11 @@ Any mapped character instantly shows that image everywhere (reader cards, cast, 
   in Spanish, Portuguese and French (`data/meta-<lang>/`), translated from the English with AI.
   The verse notes are being rewritten in English first and will be translated after. Choose the
   language in the reader; anything not yet translated falls back to English.
+- Verse commentary, format 2: the rewritten notes appear only where they add something, each marked
+  with its kind (Language, Literary, Historical, Prophets in conversation, Scholarship) and, where
+  given, its published sources. `data/commentary/<slug>/<c>.json` is then `{ "fmt": 2, "ch", "v" }`
+  (described in `js/notes.js`, checked by `scripts/commentary-format.mjs`); chapters still in the
+  old one-note-per-verse array are shown as before. The reader's "Notes" control filters by kind.
 - Synopses, chronology, the internal map, and all visualizations are original study aids —
   not official publications of The Church of Jesus Christ of Latter-day Saints.
 - Jaredite dates are approximations; the record gives genealogy, not years. Dates elsewhere

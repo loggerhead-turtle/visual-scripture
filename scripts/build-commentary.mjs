@@ -5,6 +5,10 @@
 //   { "n": "plain-language commentary",
 //     "f": [ { "w": "word in the verse", "r": "Isaiah 53:4; Mosiah 14:4" },
 //            { "w": "another word", "g": "short meaning / translation note" } ] }
+// or, in format 2 (notes only where they add something — see js/notes.js and
+// scripts/commentary-format.mjs), an object:
+//   { "fmt": 2, "ch": [note, …], "v": [ { "x": [note, …], "f": [footnote, …] } | null, … ] }
+// Both are accepted here, chapter by chapter, and published as they are.
 //
 //   node scripts/build-commentary.mjs show <slug> <chapter>        print the numbered verses
 //   node scripts/build-commentary.mjs check <slug> [chapter ...]   validate parts
@@ -16,6 +20,7 @@
 // page view). A chapter with no part yet is published as `null`.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'fs';
 import { parseRefs } from '../js/refs.js';
+import { checkFormat2 } from './commentary-format.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = f => JSON.parse(readFileSync(new URL(f, root)));
@@ -31,6 +36,7 @@ function checkChapter(slug, c) {
   let arr;
   try { arr = JSON.parse(readFileSync(p)); } catch (e) { return { errs: [`${slug} ${c}: invalid JSON (${e.message})`] }; }
   const want = counts[slug][c - 1];
+  if (arr && !Array.isArray(arr) && arr.fmt === 2) return { arr, fmt2: true, errs: checkFormat2(arr, textOf(slug).chapters[c - 1], `${slug} ${c}`) };
   if (!Array.isArray(arr)) return { errs: [`${slug} ${c}: not an array`] };
   if (arr.length !== want) errs.push(`${slug} ${c}: ${arr.length} entries, expected ${want} verses`);
   arr.forEach((e, i) => {
@@ -76,7 +82,7 @@ if (cmd === 'show') {
       if (!r.missing) {
         if (r.errs.length) { problems += r.errs.length; r.errs.slice(0, 3).forEach(e => console.log(e)); }
         done++;
-        chapter = r.arr.map(e => (e.f && e.f.length ? { n: e.n.trim(), f: e.f } : { n: e.n.trim() }));
+        chapter = r.fmt2 ? r.arr : r.arr.map(e => (e.f && e.f.length ? { n: e.n.trim(), f: e.f } : { n: e.n.trim() }));
       }
       writeFileSync(new URL(`${i + 1}.json`, dir), JSON.stringify(chapter));
     });

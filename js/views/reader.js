@@ -6,6 +6,7 @@ import { markerPositions, markerHtml, buildFootnotePop, buildFootnotesSection } 
 import { conferenceCard } from '../conference.js';
 import { officialChapterUrl, officialVerseUrl } from '../official-links.js';
 import { initialLang, loadSecond, l2ControlHtml, setupSecondLanguage } from '../reader-l2.js';
+import { normalizeCommentary, verseNotesHtml, chapterNotesHtml, markPhrases, setupPhraseLinks, countKinds, noteFilterHtml, setupNoteFilter } from '../notes.js';
 import { initialCommLang, storeCommLang, loadCommTranslation, commView, commUi, commLangControlHtml, paintCommNote, setupCommLangControl } from '../reader-comm.js';
 
 let observer = null;
@@ -47,15 +48,25 @@ export async function renderReader(el, slug, c, params) {
   const narrator = ents.byId[meta.narrator];
   const cw = chapterWord(slug);
   const chapterLabel = (s, n) => s === 'dc' ? `Section ${n}` : `${bookBySlug[s].name} ${n}`;
-  // this chapter's commentary (one entry per verse) — null until it's written
-  const notes = Array.isArray(commentary) ? commentary : null;
+  // this chapter's commentary (one entry per verse) — null until it's written.
+  // Legacy files carry a plain-language note ("n") under every verse; format 2
+  // (js/notes.js) carries kinds of notes ("x") only where one adds something,
+  // plus notes on the chapter as a whole.
+  const comm = normalizeCommentary(commentary);
+  const notes = comm ? comm.v : null;
   const hasNotes = !!notes && notes.some(e => e && e.n);
+  const kindCounts = countKinds(comm);
+  const hasKinds = Object.keys(kindCounts).length > 0;
+  const noteCtx = { slug, c };
   const officialUrl = officialChapterUrl(slug, c);
   // the commentary as shown: English with each translated piece swapped in
-  let view = commView(commLang, notes, cm, commTr);
+  let view = commView(commLang, notes, cm, commTr, comm ? comm.ch : null);
+  // the words around the notes (filter, headings) follow the commentary language once any note is in it
+  const noteUiLang = () => (view.lang !== 'en' && (view.ch.some(n => n.tl === view.lang)
+    || (view.notes || []).some(e => e && e.x && e.x.some(n => n.tl === view.lang))) ? view.lang : 'en');
   const fnUi = () => ({ lang: view.lang, see: commUi(view.lang).see });
   const synLabel = () => commUi(view.synopsis.lang).synopsis;
-  const hasCommLang = hasNotes || !!cm.title || !!cm.synopsis || (cm.segments || []).some(s => s && s.note);
+  const hasCommLang = hasNotes || hasKinds || !!cm.title || !!cm.synopsis || (cm.segments || []).some(s => s && s.note);
 
   const bookColor = s => {
     const all = [].concat(platesData.books || [],
@@ -106,6 +117,7 @@ export async function renderReader(el, slug, c, params) {
     return `<div class="vrow" data-v="${i + 1}">
       <p class="verse" id="v${i + 1}" data-v="${i + 1}"><span class="vnum">${i + 1}</span>${linkifyVerse(v, nameMap, markers, i + 1)}</p>
       ${entry && entry.n ? `<div class="vcomm" lang="${esc(view.notes[i].nl)}"><span class="vcomm-v">${i + 1}</span><span class="vcomm-t">${esc(view.notes[i].n)}</span></div>` : ''}
+      ${verseNotesHtml(view.notes && view.notes[i], i + 1, noteCtx)}
     </div>`;
   }).join('');
   const footnotesHtml = buildFootnotesSection(slug, c, view.notes, cw, fnUi());
@@ -180,9 +192,11 @@ export async function renderReader(el, slug, c, params) {
             ${hasNotes ? `<button type="button" class="pill link comm-pill" id="comm-toggle" aria-pressed="true" title="Plain-language notes beside each verse">💬 Commentary: <span>On</span></button>` : ''}
             ${officialUrl ? `<a class="pill link" href="${officialUrl}" target="_blank" rel="noopener noreferrer" title="This ${cw.toLowerCase()} on ChurchofJesusChrist.org, with the official footnotes">Official footnotes ↗</a>` : ''}
             ${l2ControlHtml(lang2)}
+            ${noteFilterHtml(kindCounts, noteUiLang())}
             ${hasCommLang ? commLangControlHtml(commLang) : ''}
           </div>
         </header>
+        ${chapterNotesHtml(view.ch, noteUiLang(), cw, noteCtx)}
         <div class="verses ${hasNotes ? 'has-comm' : ''}" id="verses">${versesHtml}</div>
         ${footnotesHtml}
         <nav class="chapter-nav">
@@ -248,6 +262,12 @@ export async function renderReader(el, slug, c, params) {
   setupTocDrawer(el);
   setupStudyTools(el, slug, c, book, cm);
   setupCommentaryToggle(el);
+  // format-2 notes: underline the phrases they hang on, and wire the filter
+  const versesBox = el.querySelector('#verses');
+  markPhrases(versesBox, notes);
+  setupPhraseLinks(versesBox);
+  // hiding or showing notes changes the height of the page: let the side pane re-align
+  const noteFilter = setupNoteFilter(el, el.querySelector('.reader-layout > article'), kindCounts, () => window.dispatchEvent(new Event('resize')));
   setupFootnotes(el, slug, c, () => view.notes, fnUi);
   const confCtl = conf ? conf.setup(el) : null;
 
@@ -295,10 +315,16 @@ export async function renderReader(el, slug, c, params) {
     el.querySelectorAll('#verses .vrow').forEach(row => {
       const entry = view.notes && view.notes[+row.dataset.v - 1];
       const box = row.querySelector('.vcomm');
-      if (!entry || !box) return;
-      box.setAttribute('lang', entry.nl);
-      box.querySelector('.vcomm-t').textContent = entry.n;
+      if (entry && box) {
+        box.setAttribute('lang', entry.nl);
+        box.querySelector('.vcomm-t').textContent = entry.n;
+      }
+      const kinds = row.querySelector('.vnotes');
+      if (entry && kinds) kinds.outerHTML = verseNotesHtml(entry, +row.dataset.v, noteCtx);
     });
+    const chBox = el.querySelector('#chnotes');
+    if (chBox) chBox.outerHTML = chapterNotesHtml(view.ch, noteUiLang(), cw, noteCtx);
+    if (noteFilter) noteFilter.relabel(noteUiLang());
     el.querySelectorAll('#verses .fnpop').forEach(p => p.remove());
     const sec = el.querySelector('#footnotes');
     if (sec) sec.outerHTML = buildFootnotesSection(slug, c, view.notes, cw, fnUi());
@@ -316,7 +342,7 @@ export async function renderReader(el, slug, c, params) {
     const my = ++commTicket;
     const tr = code !== 'en' ? await loadCommTranslation(code, slug, c) : null;
     if (my !== commTicket || !el.contains(cardEl)) return; // superseded, or the reader moved on
-    view = commView(code, notes, cm, tr);
+    view = commView(code, notes, cm, tr, comm ? comm.ch : null);
     paintComm();
   };
   const commCtl = setupCommLangControl(el, commLang, showCommLang);

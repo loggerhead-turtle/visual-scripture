@@ -75,3 +75,33 @@ export function refHref(r) {
   if (!r || !r.slug) return null;
   return `#/read/${r.slug}/${r.c}${r.vs && r.vs.length ? `?v=${r.vs[0]}` : ''}`;
 }
+
+// ---- references inside running prose ----
+// "…as our father Lehi saw” (Alma 36:22). Ezekiel is handed a scroll
+// (Ezekiel 2:9–3:3)…" -> [{ start, end, text, slug, c, vs }] in text order.
+// Only full book names count (plus "Psalm" and "D&C"): abbreviations such as
+// "Dan" or "Mark" are ordinary words too often. A match must name a chapter
+// the book really has, so "the Book of Mormon 1830 edition" is left alone.
+const PROSE_NAMES = [...new Set([...BOOKS.map(b => b.name), 'Psalm', 'D&C', 'Doctrine and Covenants'])]
+  .sort((a, b) => b.length - a.length)
+  .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[—–-]/g, '[—–-]').replace(/ /g, '[ \\u00a0]'));
+// chapter, then optionally :verses ("16", "1–8", "16, 22", "9–3:3") or a chapter range ("1–3")
+const PROSE_RE = new RegExp(
+  '(?<![\\w&])(' + PROSE_NAMES.join('|') + ')[ \\u00a0](\\d{1,3})'
+  + '(?::\\d{1,3}(?:[–-]\\d{1,3}(?::\\d{1,3})?)?(?:,[ \\u00a0]?\\d{1,3}(?![\\d:]|[ \\u00a0][A-Z])(?:[–-]\\d{1,3})?)*|[–-]\\d{1,3}(?![\\d:]))?'
+  + '(?![\\d:])', 'g');
+const chaptersIn = {};
+for (const b of BOOKS) chaptersIn[b.slug] = b.chapters;
+
+export function findRefs(str) {
+  const out = [];
+  const s = String(str || '');
+  PROSE_RE.lastIndex = 0;
+  let m;
+  while ((m = PROSE_RE.exec(s))) {
+    const r = parseRefs(m[0])[0];
+    if (!r || !r.slug || !(r.c >= 1 && r.c <= chaptersIn[r.slug])) continue;
+    out.push({ start: m.index, end: m.index + m[0].length, ...r, text: m[0] });
+  }
+  return out;
+}

@@ -285,7 +285,7 @@ export function applySecond(el, c, second, place = 'inline', view = 'trans') {
     const html = t
       ? `<p class="vtrans" lang="${esc(code)}" data-v="${n}"><span class="vnum" aria-hidden="true">${n}</span>${esc(t)}${vnoteHtml(ed, c, n)}</p>`
       : `<p class="vtrans vtrans-empty" data-v="${n}" title="This verse is not in ${esc(ed.edition)}"><span class="vnum" aria-hidden="true">${n}</span>—</p>`;
-    const comm = row.querySelector('.vcomm');
+    const comm = row.querySelector('.vcomm, .vnotes');
     if (comm) comm.insertAdjacentHTML('beforebegin', html); else row.insertAdjacentHTML('beforeend', html);
   });
 }
