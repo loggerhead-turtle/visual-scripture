@@ -158,6 +158,95 @@ main { min-height: 72vh; }
 }
 .comm-pill.on { border-color: var(--gold-dim); color: var(--gold); }
 
+/* ---- commentary, format 2: notes only where they add something (js/notes.js) ----
+   A verse with nothing to say about it shows nothing. Where there is a note it
+   sits under its verse at the reading measure, set in from a hairline in the
+   colour of its kind, with the kind named in small capitals. The phrase a note
+   hangs on is finely underlined in the verse in the same colour. The "Notes"
+   control in the study row switches kinds off and on (article.nk-off-<kind>). */
+:root { --k-lang: #e8b64c; --k-lit: #b79fdb; --k-hist: #d6965a; --k-xref: #58b9b1; --k-sch: #93abd0; }
+.k-lang { --k: var(--k-lang); } .k-lit { --k: var(--k-lit); } .k-hist { --k: var(--k-hist); }
+.k-xref { --k: var(--k-xref); } .k-sch { --k: var(--k-sch); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.vnotes { grid-column: 1 / -1; min-width: 0; font-family: var(--sans); }
+.vnote {
+  margin: 2px 0 14px 17px; padding: 1px 6px 2px 14px; max-width: 689px;
+  border-left: 2px solid var(--line); border-left-color: color-mix(in srgb, var(--k) 42%, transparent);
+  transition: border-color .2s;
+}
+.vnote.lit { border-left-color: var(--k); }
+.vnote-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.vnote-kind {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; line-height: 1.6; color: var(--k);
+}
+.nk-ico { flex: none; position: relative; top: -.5px; }
+.vnote-at { font-family: var(--serif); font-style: italic; font-size: 14.5px; line-height: 1.4; color: var(--ink); quotes: '“' '”'; }
+.vnote-t { margin: 3px 0 0; font-size: 14px; line-height: 1.62; color: var(--ink-dim); }
+.vnote-t em { color: var(--ink); }
+.note-ref { white-space: nowrap; }
+.note-src { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-faint); }
+.note-src-i { padding-left: 15px; text-indent: -15px; }
+.note-src-i::before { content: '—'; display: inline-block; width: 15px; text-indent: 0; color: var(--line); }
+.note-src-t { font-style: normal; color: var(--ink-dim); }
+a.note-src-t { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a.note-src-t:hover, a.note-src-t:focus-visible { color: var(--gold); text-decoration-color: currentColor; }
+.note-ext { display: inline-block; text-indent: 0; margin-left: 3px; font-size: .9em; text-decoration: none; color: var(--gold-dim); }
+.vnote a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+
+/* the phrase in the verse that a note is about */
+.vat {
+  text-decoration: underline solid var(--k); text-decoration-color: color-mix(in srgb, var(--k) 62%, transparent);
+  text-decoration-thickness: 1px; text-underline-offset: 5px;
+  border-radius: 3px; transition: background .2s;
+}
+.vat.lit { background: rgba(232,182,76,.16); background: color-mix(in srgb, var(--k) 20%, transparent); }
+
+/* the chapter's own notes, once, between the heading and the first verse */
+.chnotes {
+  max-width: 720px; margin: 0 0 22px; padding: 12px 16px 1px; font-family: var(--sans);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+}
+.chnotes[hidden] { display: none; }
+.chnotes-k { margin: 0 0 9px; font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+.chnotes .vnote { margin: 0 0 12px; max-width: none; }
+
+/* the filter: "Notes  Language 3 · Literary 4 · …" — each a switch */
+.nk-ctl {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; row-gap: 2px; max-width: 100%;
+  padding: 2px 3px 2px 11px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel);
+  font-size: 12px; color: var(--ink-faint);
+}
+.nk-label { margin-right: 5px; }
+.nk-chip {
+  display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer; font: inherit; line-height: 1.5;
+  padding: 2px 9px; border-radius: 999px; white-space: nowrap; color: var(--k);
+  background: rgba(255,255,255,.05); background: color-mix(in srgb, var(--k) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 38%, transparent);
+}
+.nk-chip .nk-n { font-size: 10.5px; font-weight: 600; opacity: .75; font-variant-numeric: tabular-nums; }
+.nk-chip[aria-pressed="false"] { background: none; box-shadow: none; color: var(--ink-faint); }
+.nk-chip[aria-pressed="false"] .nk-name { text-decoration: line-through; text-decoration-color: var(--line); }
+.nk-chip:hover { color: var(--ink); }
+.nk-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+@media (pointer: coarse) { .nk-chip { padding: 5px 11px; } }
+@media (max-width: 420px) { .nk-ctl { padding-left: 9px; font-size: 11.5px; } .nk-chip { padding: 5px 8px; } }
+
+.nk-off-lang .vnote.k-lang, .nk-off-lit .vnote.k-lit, .nk-off-hist .vnote.k-hist,
+.nk-off-xref .vnote.k-xref, .nk-off-sch .vnote.k-sch { display: none; }
+.nk-off-lang .vat.k-lang, .nk-off-lit .vat.k-lit, .nk-off-hist .vat.k-hist,
+.nk-off-xref .vat.k-xref, .nk-off-sch .vat.k-sch { text-decoration: none; background: none; }
+
+@container (min-width: 600px) {
+  /* beside a second language the note runs under the verse pair, across both columns */
+  .verses.l2-on .vnote { max-width: none; margin-right: 6px; }
+}
+@media print {
+  .nk-ctl { display: none; }
+  .vnote, .chnotes { break-inside: avoid; }
+}
+
 /* ---- side-by-side reading (a second language beside the English) ----
    js/reader-l2.js adds a .vtrans (the same verse in the chosen language) to
    every .vrow and marks the box .l2-on. Narrow: the translation sits under
@@ -177,6 +266,27 @@ main { min-height: 72vh; }
 .l2-opt:hover { color: var(--gold); }
 .l2-opt:focus-visible { outline: 1px solid var(--gold-dim); outline-offset: 1px; }
 .l2-opt.on { background: rgba(232,182,76,.16); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold-dim); }
+
+/* ---- commentary language ("Commentary in  English · Español · …") ----
+   js/reader-comm.js. Same pill as the side-by-side control; it sits on its
+   own line of the study row so the two language choices read as a pair. The
+   quiet note beneath appears only when a chapter is not (fully) translated. */
+.comm-lang { max-width: 100%; }
+.comm-lang-note { flex: 0 0 100%; margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-faint); font-style: italic; }
+.comm-lang-note[hidden] { display: none; }
+.fn-word[lang="en"]:empty { display: none; }
+@media (max-width: 420px) {
+  /* four languages and a label don't fit one line of a small phone: let the pill wrap */
+  .comm-lang { flex-wrap: wrap; white-space: normal; border-radius: 16px; row-gap: 2px; }
+}
+@media (pointer: coarse) {
+  .comm-lang .l2-opt { padding: 5px 11px; }
+}
+@media (max-width: 420px) {
+  .comm-lang { padding-left: 9px; font-size: 11.5px; }
+  .comm-lang .l2-ctl-label { margin-right: 2px; }
+  .comm-lang .l2-opt { padding: 5px 6px; }
+}
 
 .verses.l2-on { container-type: inline-size; max-width: 1100px; }
 @media (min-width: 1021px) {
@@ -245,7 +355,7 @@ main { min-height: 72vh; }
 .l2-panel-link { display: inline-block; margin-top: 13px; }
 .l2-panel-quiet { border-left-color: var(--line); padding: 12px 16px; }
 @media print {
-  .l2-ctl, .pane-bar { display: none; }
+  .l2-ctl, .pane-bar, .comm-lang-note { display: none; }
   .l2-panel { display: none; }
   .verses.l2-on { max-width: none; }
   .vtrans { color: inherit; }

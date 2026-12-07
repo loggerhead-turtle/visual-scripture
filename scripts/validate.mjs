@@ -4,6 +4,7 @@
 // Run: node scripts/validate.mjs
 import { execFileSync } from 'child_process';
 import { readFileSync, existsSync, readdirSync } from 'fs';
+import { checkFormat2 } from './commentary-format.mjs';
 
 const read = f => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url)));
 const exists = f => existsSync(new URL(`../${f}`, import.meta.url));
@@ -96,7 +97,12 @@ for (const f of stFiles) {
 }
 
 // published per-chapter commentary & conference files: right shape, and every
-// talk link is https on a Church host (they are rendered as <a href>)
+// talk link is https on a Church host (they are rendered as <a href>).
+// Commentary is either the legacy array (one entry per verse) or format 2
+// ({ fmt: 2, ch, v } — checked in full against the verse text).
+const verseTexts = {};
+const versesOf = (slug, c) => (verseTexts[slug] || (verseTexts[slug] = read(`data/text/${slug}.json`))).chapters[c - 1];
+let comm2Files = 0, comm2Errs = 0;
 const LINK_HOSTS = /^(www\.)?(churchofjesuschrist\.org|lds\.org)$/i;
 let confFiles = 0, commFiles = 0, badLinks = 0;
 for (const slug of BOOKS) {
@@ -121,14 +127,18 @@ for (const slug of BOOKS) {
     if (exists(mf)) {
       commFiles++;
       const d = read(mf);
-      if (d !== null && (!Array.isArray(d) || d.length !== counts[slug][c - 1])) err(`${mf}: expected ${counts[slug][c - 1]} verse entries`);
+      if (d !== null && !Array.isArray(d)) {
+        comm2Files++;
+        for (const e of checkFormat2(d, versesOf(slug, c), `${slug} ${c}`)) { comm2Errs++; if (comm2Errs <= 40) err(`${mf}: ${e}`); }
+      } else if (d !== null && d.length !== counts[slug][c - 1]) err(`${mf}: expected ${counts[slug][c - 1]} verse entries`);
     }
   }
   for (const stale of [`data/conference/${slug}.json`, `data/commentary/${slug}.json`])
     if (exists(stale)) err(`${stale}: stale per-book file (the app reads per-chapter files now)`);
 }
 if (badLinks > 5) err(`… ${badLinks} bad talk links in all`);
-console.log(`checked ${commFiles} commentary and ${confFiles} conference chapter files`);
+if (comm2Errs > 40) err(`… ${comm2Errs} format-2 commentary problems in all`);
+console.log(`checked ${commFiles} commentary (${comm2Files} in format 2) and ${confFiles} conference chapter files`);
 
 // the prebuilt cross-reference index must match the meta files it was built from
 try {

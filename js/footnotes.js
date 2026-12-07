@@ -23,10 +23,16 @@ export function refsHtml(str) {
 }
 
 // the body shared by the popover and the end-of-chapter list
-function noteBody(f) {
-  return (f.r ? `<div class="fn-refs"><span class="fn-k">See</span> ${refsHtml(f.r)}</div>` : '')
-    + (f.g ? `<div class="fn-gloss">${esc(f.g)}</div>` : '');
+// ui (optional) = { lang, see }: the commentary language and its word for
+// "See"; a translated gloss carries its own language in f.gl
+function noteBody(f, ui) {
+  const see = ui && ui.see && ui.lang !== 'en' ? `<span class="fn-k" lang="${esc(ui.lang)}">${esc(ui.see)}</span>` : '<span class="fn-k">See</span>';
+  return (f.r ? `<div class="fn-refs">${see} ${refsHtml(f.r)}</div>` : '')
+    + (f.g ? `<div class="fn-gloss"${f.gl ? ` lang="${esc(f.gl)}"` : ''}>${esc(f.g)}</div>` : '');
 }
+// the English word or phrase the note hangs on — always shown, and marked as
+// English, so it can be found in the verse whatever language the gloss is in
+const wordHtml = f => `<span class="fn-word" lang="en">${f.w ? `“${esc(f.w)}”` : ''}</span>`;
 
 // Where in the verse each marker goes: the end of the first occurrence of
 // its word. A word the author mistyped (not found) still gets a marker, at
@@ -48,17 +54,17 @@ export const markerHtml = (v, letter, i) =>
   `<span class="fn" role="button" tabindex="0" data-fn="${v}${letter}" data-i="${i}" aria-label="Footnote ${v}${letter}" title="Footnote ${v}${letter}">${letter}</span>`;
 
 // the popover shown under a verse when a letter is tapped
-export function buildFootnotePop(slug, c, v, letter, f) {
+export function buildFootnotePop(slug, c, v, letter, f, ui) {
   const box = document.createElement('div');
   box.className = 'fnpop';
   const official = officialVerseUrl(slug, c, v);
   box.innerHTML = `
     <div class="fnpop-head">
       <span class="fn-tag">${v}${esc(letter)}</span>
-      <span class="fn-word">${esc(f.w || '')}</span>
+      ${wordHtml(f)}
       <button type="button" class="fnpop-x" aria-label="Close footnote">✕</button>
     </div>
-    ${noteBody(f)}
+    ${noteBody(f, ui)}
     <div class="fnpop-foot">
       <span class="fn-orig">Study note original to Visual Scripture</span>
       <button type="button" class="fnpop-all">All footnotes ↓</button>
@@ -69,7 +75,7 @@ export function buildFootnotePop(slug, c, v, letter, f) {
 
 // the "Footnotes" section at the end of the chapter — every verse's notes,
 // plus the link to the official edition's own footnotes for this chapter
-export function buildFootnotesSection(slug, c, chapterNotes, cw) {
+export function buildFootnotesSection(slug, c, chapterNotes, cw, ui) {
   const official = officialChapterUrl(slug, c);
   const officialLink = official ? `<a class="btn fn-official" href="${official}" target="_blank" rel="noopener noreferrer">Official footnotes on ChurchofJesusChrist.org ↗</a>` : '';
   const verses = [];
@@ -81,8 +87,8 @@ export function buildFootnotesSection(slug, c, chapterNotes, cw) {
       <div class="fn-items">${notes.map((f, j) => `
         <div class="fn-item" id="fn-${i + 1}${fnLetter(j)}">
           <span class="fn-tag">${i + 1}${fnLetter(j)}</span>
-          <span class="fn-word">${esc(f.w || '')}</span>
-          ${noteBody(f)}
+          ${wordHtml(f)}
+          ${noteBody(f, ui)}
         </div>`).join('')}</div>
     </div>`);
   });
